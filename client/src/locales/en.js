@@ -6,8 +6,14 @@ export default {
     orders: 'Orders',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
+    restocking: 'Restocking',
+    groupOperations: 'Operations',
+    groupFinance: 'Finance & Planning',
+    groupAnalysis: 'Analysis',
     companyName: 'Catalyst Components',
-    subtitle: 'Inventory Management System'
+    subtitle: 'Inventory Management System',
+    collapseSidebar: 'Collapse sidebar',
+    expandSidebar: 'Expand sidebar'
   },
 
   // Dashboard
@@ -312,6 +318,39 @@ export default {
   },
 
   // Common
+  restocking: {
+    title: 'Restocking',
+    description: 'Recommend purchases for the highest-growth items within your budget',
+    budget: 'Budget',
+    noRecommendations: 'No items to recommend for this budget.',
+    recommended: 'Recommended Purchases',
+    sku: 'SKU',
+    name: 'Item',
+    trend: 'Trend',
+    growth: 'Demand Growth',
+    quantity: 'Quantity',
+    unitCost: 'Unit Cost',
+    lineTotal: 'Line Total',
+    leadTime: 'Lead Time (days)',
+    totalCost: 'Total Cost',
+    budgetRemaining: 'Budget Remaining',
+    estLeadTime: 'Estimated Lead Time',
+    days: '{count} days',
+    placeOrder: 'Place Order',
+    submitting: 'Submitting...',
+    confirmed: 'Order {id} placed. Estimated delivery: {date}.',
+    failed: 'Failed to place order'
+  },
+  submittedOrders: {
+    title: 'Submitted Orders',
+    empty: 'No restock orders have been submitted yet.',
+    submitted: 'Submitted',
+    totalCost: 'Total Cost',
+    leadTime: 'Lead Time',
+    delivery: 'Estimated Delivery',
+    days: '{count} days',
+    quantity: 'Qty'
+  },
   common: {
     loading: 'Loading...',
     error: 'Error',

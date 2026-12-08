@@ -74,6 +74,30 @@
           </table>
         </div>
       </div>
+
+      <div class="card submitted-section">
+        <div class="card-header">
+          <h3 class="card-title">{{ t('submittedOrders.title') }} ({{ restockOrders.length }})</h3>
+        </div>
+        <div v-if="restockError" class="error">{{ restockError }}</div>
+        <div v-else-if="!restockOrders.length" class="submitted-empty">{{ t('submittedOrders.empty') }}</div>
+        <div v-else class="submitted-list">
+          <div v-for="ro in restockOrders" :key="ro.id" class="submitted-order">
+            <div class="submitted-head">
+              <strong>{{ ro.id }}</strong>
+              <span>{{ t('submittedOrders.submitted') }}: {{ formatDate(ro.submitted_at) }}</span>
+              <span>{{ t('submittedOrders.totalCost') }}: {{ currencySymbol }}{{ ro.total_cost.toLocaleString() }}</span>
+              <span>{{ t('submittedOrders.leadTime') }}: {{ t('submittedOrders.days', { count: ro.lead_time_days }) }}</span>
+              <span>{{ t('submittedOrders.delivery') }}: {{ formatDate(ro.estimated_delivery) }}</span>
+            </div>
+            <ul class="submitted-items">
+              <li v-for="li in ro.items" :key="li.item_sku">
+                {{ li.item_sku }} - {{ li.item_name }}: {{ t('submittedOrders.quantity') }} {{ li.quantity }} @ {{ currencySymbol }}{{ li.unit_cost }} = {{ currencySymbol }}{{ li.line_total.toLocaleString() }}
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -95,6 +119,8 @@ export default {
     const loading = ref(true)
     const error = ref(null)
     const orders = ref([])
+    const restockOrders = ref([])
+    const restockError = ref(null)
 
     // Use shared filters
     const {
@@ -153,13 +179,27 @@ export default {
       })
     }
 
-    onMounted(loadOrders)
+    const loadRestockOrders = async () => {
+      try {
+        const res = await api.getRestockOrders()
+        restockOrders.value = [...res].sort((a, b) => new Date(b.submitted_at) - new Date(a.submitted_at))
+      } catch (err) {
+        restockError.value = 'Failed to load submitted orders: ' + err.message
+      }
+    }
+
+    onMounted(() => {
+      loadOrders()
+      loadRestockOrders()
+    })
 
     return {
       t,
       loading,
       error,
       orders,
+      restockOrders,
+      restockError,
       getOrdersByStatus,
       getOrderStatusClass,
       formatDate,
@@ -276,4 +316,10 @@ export default {
   font-size: 0.813rem;
   color: #64748b;
 }
+
+.submitted-section { margin-top: 1.5rem; }
+.submitted-empty { padding: 1.5rem; text-align: center; color: #64748b; }
+.submitted-order { padding: 1rem; border-top: 1px solid #e2e8f0; }
+.submitted-head { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.875rem; color: #334155; }
+.submitted-items { margin: 0.5rem 0 0; padding-left: 1.25rem; font-size: 0.813rem; color: #64748b; }
 </style>
