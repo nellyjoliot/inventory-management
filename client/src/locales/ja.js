@@ -6,8 +6,14 @@ export default {
     orders: '注文',
     finance: '財務',
     demandForecast: '需要予測',
+    restocking: '補充発注',
+    groupOperations: '運用',
+    groupFinance: '財務・計画',
+    groupAnalysis: '分析',
     companyName: '触媒コンポーネンツ',
-    subtitle: '在庫管理システム'
+    subtitle: '在庫管理システム',
+    collapseSidebar: 'サイドバーを折りたたむ',
+    expandSidebar: 'サイドバーを展開'
   },
 
   // Dashboard
@@ -312,6 +318,39 @@ export default {
   },
 
   // Common
+  restocking: {
+    title: '補充発注',
+    description: '予算内で需要増加の大きい品目の購入を提案します',
+    budget: '予算',
+    noRecommendations: 'この予算で推奨する品目はありません。',
+    recommended: '推奨購入品目',
+    sku: 'SKU',
+    name: '品目',
+    trend: 'トレンド',
+    growth: '需要増加',
+    quantity: '数量',
+    unitCost: '単価',
+    lineTotal: '小計',
+    leadTime: 'リードタイム(日)',
+    totalCost: '合計費用',
+    budgetRemaining: '残り予算',
+    estLeadTime: '見積リードタイム',
+    days: '{count}日',
+    placeOrder: '発注する',
+    submitting: '送信中...',
+    confirmed: '注文 {id} を受け付けました。納品予定日: {date}',
+    failed: '発注に失敗しました'
+  },
+  submittedOrders: {
+    title: '発注済みの注文',
+    empty: '発注済みの補充注文はありません。',
+    submitted: '発注日',
+    totalCost: '合計費用',
+    leadTime: 'リードタイム',
+    delivery: '納品予定日',
+    days: '{count}日',
+    quantity: '数量'
+  },
   common: {
     loading: '読み込み中...',
     error: 'エラー',
